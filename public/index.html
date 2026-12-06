@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>작은 파마코</title>
+  <meta name="theme-color" content="#1f6f5c">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://3Dmol.org/build/3Dmol-min.js" defer></script>
+  <script src="app.js" type="module"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <h1><img src="icon.svg" alt="" width="28" height="28"> 작은 파마코</h1>
+      <p class="sub">약 이름을 넣으면 분자식·분자도·3D 구조·GHS 분류와 함께 먹으면 안 되는 약을 보여 줍니다.</p>
+      <form id="search" autocomplete="off">
+        <input id="q" type="search" placeholder="약 이름 (예: 타이레놀, ibuprofen, 이트라코나졸)" aria-label="약 이름">
+        <button type="submit">추가</button>
+      </form>
+      <div id="chips" class="chips" aria-live="polite"></div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="pairs" class="panel" hidden>
+      <h2>함께 복용 점검</h2>
+      <p class="hint">추가한 약끼리 식약처 병용금기와 참고표를 대조한 결과입니다.</p>
+      <div id="pair-list"></div>
+    </section>
+    <div id="cards"></div>
+    <section id="empty" class="empty">
+      <p>위에 약 이름을 넣어 시작하세요. 두 개 이상 넣으면 서로 충돌하는지 함께 점검합니다.</p>
+      <div class="examples">
+        예시:
+        <button data-q="타이레놀">타이레놀</button>
+        <button data-q="ibuprofen">ibuprofen</button>
+        <button data-q="이트라코나졸">이트라코나졸</button>
+        <button data-q="심바스타틴">심바스타틴</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    참고용 정보이며 의학적 조언을 대체하지 않습니다. 복용 전 약사·의사와 상담하세요.<br>
+    데이터: <a href="https://pubchem.ncbi.nlm.nih.gov/" target="_blank" rel="noopener">PubChem</a> ·
+    <a id="dur-src" href="https://www.data.go.kr/" target="_blank" rel="noopener">식품의약품안전처 DUR 품목정보(공공데이터포털)</a>
+  </footer>
+</body>
+</html>

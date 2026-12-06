@@ -1,0 +1,11 @@
+{
+  "name": "little-pharmaco",
+  "version": "0.1.0",
+  "private": true,
+  "description": "약 이름으로 분자식·2D/3D 구조·GHS·병용금기(식약처 DUR)를 보여 주는 웹앱",
+  "type": "module",
+  "engines": { "node": ">=20.6" },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.mjs"
+  }
+}
